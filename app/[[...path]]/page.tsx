@@ -1,3 +1,4 @@
+import { Fundamentals } from "../fundamentals";
 import { Stories } from "../stories";
 import { indiaToday } from "@/lib/format";
 import { Chart } from "../chart";
@@ -46,12 +47,17 @@ export default async function Page({
           <section>Settings are available after sign-in.</section>
         )
       ) : tab === "watchlist" ? (
-        <Notes data={data} demo={demo} />
+        <>
+          <Notes data={data} demo={demo} />
+          <Notes data={data} demo={demo} category="thesis" />
+        </>
       ) : tab === "research" && symbol ? (
         <>
           <Chart symbol={symbol}>
             <Stories symbol={symbol} />
           </Chart>
+          <Fundamentals />
+          <Notes data={[]} company={symbol} demo category="thesis" />
           <div id="watch">
             <Notes data={[]} demo company={symbol} />
           </div>

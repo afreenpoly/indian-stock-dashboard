@@ -49,3 +49,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Shared job, canonicalization, quota, dedupe, recovery and synthetic panels. Threshold crossing helper and unique notifications schema only. Delivery, exchange filings adapter, recent-view cache, licensed display and other due work remain pending. No credentials or live sync tests. Next is financial analysis.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 09 · Link fictional reports, valuation sensitivity and thesis history
+
+Five annual and eight quarterly reports, publication cutoffs, ratio comparisons, FCFF schedules and editable scenarios. No licensed statements, lender model, historical price multiples or FCFE. Next is simulator permissions and sizing.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
