@@ -235,3 +235,48 @@ th {
     font-size: 24px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 480px) {
+  .row > label,
+  .row > input {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .row button {
+    white-space: normal;
+  }
+  thead th,
+  tbody td {
+    font-size: 13px;
+    padding: 10px 3px;
+  }
+  select {
+    max-width: 100%;
+  }
+  header form input {
+    width: 100%;
+  }
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+summary {
+  padding: 6px 0;
+}
+details + details {
+  border-top: 1px solid var(--border);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}

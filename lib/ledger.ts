@@ -38,7 +38,7 @@ export const trade = z
     activity: z
       .enum(["Delivery", "Intraday", "Derivative"])
       .default("Delivery"),
-    isin: z.string().max(30).default(""),
+    isin: z.string().trim().toUpperCase().max(30).default(""),
     scheme: z.string().max(50).default(""),
     plan: z.enum(["Direct", "Regular"]).default("Direct"),
     option: z.enum(["Growth", "IDCW"]).default("Growth"),
@@ -47,6 +47,24 @@ export const trade = z
     issuer: z.string().max(90).default(""),
     liquidity: z.string().max(50).default(""),
   })
+  .refine(
+    (t) =>
+      !["Split", "Bonus", "Merger", "Mark"].includes(t.action) || +t.fees === 0,
+    "Record corporate action fees separately",
+  )
+  .refine(
+    (t) =>
+      t.type !== "Cash" ||
+      [
+        "Contribution",
+        "Withdrawal",
+        "Income",
+        "Transfer",
+        "Fee",
+        "Tax",
+      ].includes(t.action),
+    "Use a contribution or withdrawal for cash",
+  )
   .refine((t) => t.type !== "Fund" || !!t.scheme, "Enter scheme code")
   .refine(
     (t) => !["Transfer", "Merger"].includes(t.action) || !!t.destination,

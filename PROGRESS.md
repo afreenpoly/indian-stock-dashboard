@@ -67,3 +67,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Synthetic point-in-time fixture, bounded disjoint windows, ambiguity, gap and leakage checks. See docs/replay.json. No empirical market evidence, real universe, calibrated probabilities, investable benchmark or real levy schedule. Next is release review.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 12 · Verify the responsive app and prepare a no-spend handoff
+
+Added responsive screenshots and tests, readiness, real PostgreSQL CI service, isolated restore drill, fee validation, filtered assets, coverage matrix, release checklist and Render files. Both Blueprints passed official schema validation locally. The first GitHub Actions run had a formatting failure. Later checks supersede that revision. Review final CI before promotion. No live Render service or scheduled run. No Neon project was accessible. No paid services approved. See docs/COVERAGE.md for the open functional work. Next is private sign-in, restore and isolation against an authorized Neon development branch and SMTP sandbox, then verification of the free web configuration. Never apply the paid cron Blueprint under the current budget.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

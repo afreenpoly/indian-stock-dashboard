@@ -17,11 +17,13 @@ export function OtherAssets({
   demo,
   setRows,
   account,
+  query,
 }: {
   rows: Item[];
   demo: boolean;
   setRows: (r: Item[]) => void;
   account: string;
+  query: string;
 }) {
   const [current, edit] = useState<(Partial<Asset> & { id?: string }) | null>(
       null,
@@ -201,7 +203,21 @@ export function OtherAssets({
       )}
       <p role="status">{error}</p>
       {assets(rows)
-        .filter((a) => !account || a.account === account)
+        .filter(
+          (a) =>
+            (!account || a.account === account) &&
+            [
+              a.name,
+              a.type,
+              a.family,
+              a.account,
+              a.maturity || "Unknown",
+              "Unknown",
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(query.toLowerCase()),
+        )
         .map((a) => {
           const v = valuation(a);
           return (

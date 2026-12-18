@@ -49,7 +49,15 @@ export function Portfolio({
     .filter(
       (h) =>
         (!account || h.account === account) &&
-        [h.type, h.asset, h.isin, h.account]
+        [
+          h.type,
+          h.asset,
+          h.isin,
+          h.account,
+          h.sector || "Unknown",
+          h.issuer,
+          h.liquidity || "Unknown",
+        ]
           .join(" ")
           .toLowerCase()
           .includes(query.toLowerCase()),
@@ -128,6 +136,7 @@ export function Portfolio({
             Record transaction
           </button>
           <button
+            disabled={!entries.length}
             onClick={() => download(csvOut(entries.map((x) => trade.parse(x))))}
           >
             Export CSV
@@ -255,6 +264,7 @@ export function Portfolio({
         <p role="status">{msg}</p>
       </section>
       <OtherAssets
+        query={query}
         rows={rows}
         account={account}
         demo={demo}
@@ -287,7 +297,11 @@ export function Portfolio({
           </select>
         </div>
         {[...book.cash]
-          .filter(([a]) => !account || a === account)
+          .filter(
+            ([a]) =>
+              (!account || a === account) &&
+              ("cash liquid " + a).toLowerCase().includes(query.toLowerCase()),
+          )
           .map(([a, c]) => (
             <p key={a}>
               {a} · Cash {money(+c)}

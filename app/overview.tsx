@@ -38,7 +38,9 @@ export function Overview({
     [shock, setShock] = useState(-10),
     [target, setTarget] = useState(0),
     [goal, setGoal] = useState(0),
-    [year, setYear] = useState(2025),
+    [year, setYear] = useState(
+      Number(today.slice(0, 4)) - (today.slice(5, 7) < "04" ? 1 : 0),
+    ),
     [inflation, inflate] = useState(0),
     [years, term] = useState(1);
   const d = summary(rows, demo ? "2026-03-31" : today);

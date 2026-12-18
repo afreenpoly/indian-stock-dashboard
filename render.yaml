@@ -1,0 +1,49 @@
+# Reference only. Applying this Blueprint provisions a billable job.
+# Use docs/render-free.yaml for the approved free-web-only configuration.
+services:
+  - type: web
+    name: kosha-dashboard
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: KILL_SWITCH
+        value: "true"
+      - key: APP_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+  - type: cron
+    name: kosha-sync
+    runtime: node
+    plan: 0.5c-512mb
+    branch: main
+    autoDeployTrigger: "off"
+    schedule: "*/30 * * * *"
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run sync
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: JOB_DATABASE_URL
+        sync: false
+      - key: KILL_SWITCH
+        value: "true"
+      - key: NEWS_APPROVED
+        value: "false"
+      - key: NEWS_DAILY_LIMIT
+        value: "0"
