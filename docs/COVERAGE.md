@@ -31,3 +31,10 @@ Record operator, scope, reviewed date, expiry, evidence ID and approval state in
 | Simulation            | Fixed invented cases, no real trade calls. Swing rules and friction are hypotheses.                                                                                                   | More realistic fills and variants, frozen historical data with delistings, licensing and backtest uncertainty. No numerical forecast.                                     |
 
 The weekly calendar used to draw fictional examples is deliberately synthetic. Supply verified calendars for market data. Replays never claim an accuracy rate. No broker integration, order placement or tax filing is provided.
+
+## Additional controls tested in release hardening
+
+- The job and web pages require an explicit false kill switch, a true product flag and a dated approval with an operator and evidence. The market lookup accepts only licensed reference rows. Company quotes require the market scope, news separately requires the news scope. Research and individualized advice remain unreachable in customer mode.
+- Supply verified sessions, listing rights and split factors before a controlled test. A missing session prevents publication. The worker records raw and adjusted daily bars separately and retains received revisions. Both feed clients use synthetic response tests. No claim of live Indian coverage is made.
+- The private watchlist computes in-app crossings on access from authorized stored marks. Each rule and session is recorded once. This does not send email or push notifications. Official documents and live financial statements still need approved providers.
+- Fixed-rate bonds can compute a gross annualized yield only with regular contractual payments, face redemption and sufficient inputs explicitly confirmed by the user. Irregular, floating-rate and SGB yields remain unavailable.

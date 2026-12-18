@@ -72,6 +72,7 @@ export const asset = z
     accrued: optional,
     quote: z.enum(["Dirty", "Clean"]).default("Dirty"),
     face: optional,
+    regularCoupons: z.boolean().default(false),
     side: z.enum(["Long", "Short"]).default("Long"),
     strike: optional,
     multiplier: numeric.default("1"),

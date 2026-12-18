@@ -1,3 +1,6 @@
+import { Strategies } from "../strategy";
+import { Alerts } from "../alerts";
+import { Licensed } from "../licensed";
 import { Simulation } from "../simulation";
 import { Fundamentals } from "../fundamentals";
 import { Stories } from "../stories";
@@ -49,15 +52,23 @@ export default async function Page({
         )
       ) : tab === "watchlist" ? (
         <>
+          {s && <Alerts owner={s.user.id} />}
           <Notes data={data} demo={demo} />
           <Notes data={data} demo={demo} category="thesis" />
           <Notes data={data} demo={demo} category="journal" />
         </>
+      ) : tab === "research" && s ? (
+        <Licensed
+          q={String((await searchParams).q ?? "")}
+          id={path[1]}
+          data={data}
+        />
       ) : tab === "research" && symbol ? (
         <>
           <Chart symbol={symbol}>
             <Stories symbol={symbol} />
           </Chart>
+          <Strategies symbol={symbol} />
           <Simulation scenario={(await searchParams).scenario} />
           <Fundamentals />
           <Notes data={[]} company={symbol} demo category="thesis" />

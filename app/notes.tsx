@@ -70,7 +70,12 @@ export function Notes({
         <div className="row">
           <label>
             Company
-            <input name="company" defaultValue={company} required />
+            <input
+              name="company"
+              defaultValue={company}
+              readOnly={!!company}
+              required
+            />
           </label>
           {watch ? (
             <>

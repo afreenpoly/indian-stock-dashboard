@@ -9,6 +9,7 @@ import {
   valuation,
   type Asset,
 } from "@/lib/assets";
+import { bondSchedule } from "@/lib/bonds";
 import { money } from "@/lib/format";
 import type { Item } from "@/lib/schema";
 import { send } from "./access";
@@ -31,7 +32,7 @@ export function OtherAssets({
     [error, set] = useState("");
   const family = current?.family ?? "Deposit";
   function field(
-    key: keyof Asset,
+    key: Exclude<keyof Asset, "regularCoupons">,
     label: string,
     initial = "",
     opts?: string[],
@@ -66,7 +67,13 @@ export function OtherAssets({
     try {
       const change = {
         action: "asset" as const,
-        value: input ? asset.parse(input) : null,
+        value: input
+          ? asset.parse({
+              ...input,
+              regularCoupons:
+                (input as Record<string, unknown>).regularCoupons === "on",
+            })
+          : null,
         previous,
       };
       const next = assetRows(rows, change);
@@ -162,6 +169,21 @@ export function OtherAssets({
                 {field("units", "Units", "1")}
                 {field("face", "Face value")}
                 {field("rate", "Coupon %")}
+                {field("periods", "Coupon payments per year", "2", [
+                  "1",
+                  "2",
+                  "4",
+                  "12",
+                ])}
+                <label>
+                  <input
+                    type="checkbox"
+                    name="regularCoupons"
+                    defaultChecked={current.regularCoupons}
+                  />{" "}
+                  I verified fixed, regular coupons through maturity and full
+                  redemption at face value.
+                </label>
                 {field("quote", "Price convention", "Dirty", [
                   "Dirty",
                   "Clean",
@@ -219,7 +241,8 @@ export function OtherAssets({
               .includes(query.toLowerCase()),
         )
         .map((a) => {
-          const v = valuation(a);
+          const v = valuation(a),
+            bond = bondSchedule(a);
           return (
             <details key={a.id}>
               <summary>
@@ -228,6 +251,27 @@ export function OtherAssets({
               <p>
                 {v.basis} · {a.asOf} · {a.note}
               </p>
+              {a.family === "Bond" && (
+                <details>
+                  <summary>
+                    Yield to maturity ·{" "}
+                    {bond?.yieldRate != null
+                      ? (bond.yieldRate * 100).toFixed(2) + "%"
+                      : "Unavailable"}
+                  </summary>
+                  <p>
+                    Annualized XIRR of dirty value today against confirmed
+                    regular payments and face redemption. Actual days / 365. No
+                    defaults, taxes, holidays or optional calls. Leave
+                    unconfirmed for irregular cash flows.
+                  </p>
+                  {bond?.flows.map((f) => (
+                    <p key={f.date}>
+                      {f.date} · {money(f.value)}
+                    </p>
+                  ))}
+                </details>
+              )}
               {v.projected && (
                 <p>
                   Projected maturity {money(+v.projected)} · annual rate{" "}

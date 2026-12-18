@@ -1,3 +1,5 @@
+import { approved } from "../lib/approved";
+import { quotes } from "../lib/priceJob";
 import { Client } from "pg";
 import { everything, topic } from "../lib/news";
 async function run() {
@@ -7,13 +9,17 @@ async function run() {
   try {
     const enabled =
       process.env.NEWS_APPROVED === "true" &&
-      process.env.KILL_SWITCH !== "true" &&
+      (await approved(db, "news")) &&
       process.env.NEWS_API_KEY;
     const quota = Number(process.env.NEWS_DAILY_LIMIT ?? 0);
     const list = await db.query(
       "select d.*,j.success from due_issuers d left join jobs j on j.key='news:'||d.issuer order by j.attempt nulls first limit 100",
     );
-    let failed = 0,
+    const prices = await quotes(db).catch(() => ({
+      quotes: "Unavailable",
+      errors: 1,
+    }));
+    let failed = prices.errors,
       done = 0;
     if (enabled && quota > 0)
       for (const company of list.rows) {
@@ -94,7 +100,7 @@ where jobs.until_at<now() and (jobs.success is null or jobs.success<date_bin(int
       "insert into jobs(key,status,attempt) values('sync',$1,now()) on conflict(key) do update set status=$1,attempt=now()",
       [status],
     );
-    console.log({ status, done, failed, considered: list.rowCount });
+    console.log({ status, done, failed, prices, considered: list.rowCount });
     if (failed) process.exitCode = 1;
   } finally {
     await db.end();
