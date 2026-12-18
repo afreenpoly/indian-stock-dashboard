@@ -61,3 +61,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Server-only fictional cases, state precedence, four strategy functions, sizing, journal and permissions fixtures. No approved research or advice route. Manual case inputs, no real suitability engine, execution service or signed publications. Next is replay.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 11 · Replay four swing rules and monthly momentum without future fills
+
+Synthetic point-in-time fixture, bounded disjoint windows, ambiguity, gap and leakage checks. See docs/replay.json. No empirical market evidence, real universe, calibrated probabilities, investable benchmark or real levy schedule. Next is release review.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
