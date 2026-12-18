@@ -1,3 +1,5 @@
+import { Portfolio } from "../portfolio";
+import { sample } from "@/lib/demo";
 import { SearchResults } from "../search";
 import Frame from "../frame";
 import { Access, Settings } from "../access";
@@ -15,7 +17,11 @@ export default async function Page({
   const demo = path[0] === "demo";
   const tab = path[demo ? 1 : 0] ?? "overview";
   const s = demo ? null : await identity();
-  const data = s ? await privateData(s.user.id, async (_, rows) => rows) : [];
+  const data = s
+    ? await privateData(s.user.id, async (_, rows) => rows)
+    : demo
+      ? sample()
+      : [];
   return (
     <Frame demo={demo} tab={tab}>
       {!s && !demo ? (
@@ -37,10 +43,15 @@ export default async function Page({
           q={(await searchParams).q ?? ""}
           id={path[2]}
         />
+      ) : tab === "portfolio" ? (
+        <Portfolio
+          data={data}
+          demo={demo}
+          add={!!(await searchParams).add}
+          filter={(await searchParams).filter ?? ""}
+        />
       ) : (
-        <section>
-          {demo ? "Sample holdings · ₹1,00,000.00" : "No investments yet."}
-        </section>
+        <section>{demo ? "Sample holdings" : "Your portfolio"}</section>
       )}
     </Frame>
   );

@@ -1,3 +1,4 @@
+import { change, update } from "@/lib/transactions";
 import { identity } from "@/lib/auth";
 import { privateData } from "@/lib/storage";
 import { sql } from "drizzle-orm";
@@ -23,6 +24,7 @@ export async function GET() {
   }
 }
 const schema = z.discriminatedUnion("action", [
+  change,
   z.object({ action: z.literal("erase"), confirm: z.literal("DELETE") }),
   z.object({
     action: z.literal("settings"),
@@ -44,7 +46,22 @@ export async function POST(req: Request) {
     if (!parsed.success) return response(null, 422);
     const owner = s.user.id,
       input = parsed.data;
-    await privateData(owner, async (tx) => {
+    await privateData(owner, async (tx, data) => {
+      if (input.action === "change") {
+        const items = update(data, input);
+        if (!items.length) throw Error();
+        await tx.insert(records).values(
+          items.map(({ id, kind, body, batch, ref }) => ({
+            id,
+            kind,
+            body,
+            batch,
+            ref,
+            owner,
+          })),
+        );
+        return;
+      }
       if (input.action === "erase") {
         if (Date.now() - s.session.createdAt.getTime() > 600000) throw Error();
         await tx.execute(sql`delete from "user" where id=${owner}`);

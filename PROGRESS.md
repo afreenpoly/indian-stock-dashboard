@@ -19,3 +19,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Dual listing, calendar publication, completed weekly series, corporate action adjustment, raw feed adapter and shared schema. Fixtures only. No API key or licensed exchange calendar. Other feed contracts need provider implementations. Next is the ledger.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 04 · Reconcile FIFO trades, cash transfers and reversible CSV batches
+
+Append-only entries, lot history, cash and manual marks with CSV mapping, preview, reference deduplication and undo. Tests cover FIFO, splits and paired transfers. Fund switches use a sale and purchase. Same-day edits require attention to event order. Next is the extended registry.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
