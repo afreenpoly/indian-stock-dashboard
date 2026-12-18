@@ -1,0 +1,53 @@
+{
+  "name": "indian-stock-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "lint": "eslint . --cache --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "check": "prettier --check . && npm run lint && npm run typecheck && npm test && npm run build && npm run e2e"
+  },
+  "dependencies": {
+    "better-auth": "1.7.30",
+    "decimal.js": "10.6.0",
+    "drizzle-orm": "0.45.4",
+    "lightweight-charts": "5.4.0",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "nodemailer": "10.6.7",
+    "papaparse": "5.7.2",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/nodemailer": "8.0.2",
+    "@types/papaparse": "5.5.3",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "yaml": "2.9.1"
+  }
+}

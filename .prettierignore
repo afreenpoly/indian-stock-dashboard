@@ -1,0 +1,9 @@
+node_modules
+.next
+.local
+next-env.d.ts
+Indian-Stock-Dashboard-Codex-Prompt.md
+test-results
+package-lock.json
+playwright-report
+docs/screens
