@@ -55,3 +55,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Five annual and eight quarterly reports, publication cutoffs, ratio comparisons, FCFF schedules and editable scenarios. No licensed statements, lender model, historical price multiples or FCFE. Next is simulator permissions and sizing.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 10 · Separate fictional decision cases and private journals
+
+Server-only fictional cases, state precedence, four strategy functions, sizing, journal and permissions fixtures. No approved research or advice route. Manual case inputs, no real suitability engine, execution service or signed publications. Next is replay.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

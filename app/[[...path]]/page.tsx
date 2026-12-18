@@ -1,3 +1,4 @@
+import { Simulation } from "../simulation";
 import { Fundamentals } from "../fundamentals";
 import { Stories } from "../stories";
 import { indiaToday } from "@/lib/format";
@@ -50,12 +51,14 @@ export default async function Page({
         <>
           <Notes data={data} demo={demo} />
           <Notes data={data} demo={demo} category="thesis" />
+          <Notes data={data} demo={demo} category="journal" />
         </>
       ) : tab === "research" && symbol ? (
         <>
           <Chart symbol={symbol}>
             <Stories symbol={symbol} />
           </Chart>
+          <Simulation scenario={(await searchParams).scenario} />
           <Fundamentals />
           <Notes data={[]} company={symbol} demo category="thesis" />
           <div id="watch">
