@@ -1,4 +1,7 @@
 import { indiaToday } from "@/lib/format";
+import { Chart } from "../chart";
+import { Notes } from "../notes";
+import { examples } from "@/lib/market";
 import { Overview } from "../overview";
 import { Portfolio } from "../portfolio";
 import { sample } from "@/lib/demo";
@@ -18,6 +21,8 @@ export default async function Page({
   const path = (await params).path ?? [];
   const demo = path[0] === "demo";
   const tab = path[demo ? 1 : 0] ?? "overview";
+  const symbol =
+    demo && examples.some((x) => x.issuer === path[2]) ? path[2] : null;
   const s = demo ? null : await identity();
   const data = s
     ? await privateData(s.user.id, async (_, rows) => rows)
@@ -39,6 +44,15 @@ export default async function Page({
         ) : (
           <section>Settings are available after sign-in.</section>
         )
+      ) : tab === "watchlist" ? (
+        <Notes data={data} demo={demo} />
+      ) : tab === "research" && symbol ? (
+        <>
+          <Chart symbol={symbol} />
+          <div id="watch">
+            <Notes data={[]} demo company={symbol} />
+          </div>
+        </>
       ) : tab === "research" ? (
         <SearchResults
           demo={demo}

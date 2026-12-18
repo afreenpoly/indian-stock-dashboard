@@ -37,3 +37,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Snapshot and allocation reconciliation, shock, goals, annual return solvers, risk functions and FIFO disposal download. Historical dated marks have partial coverage. Aligned benchmark feed, persistent goals, constituent overlap and customer risk panels remain pending. Next is charting and watchlists.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 07 · Add company charts, studies, candle context and private watchlists
+
+Fictional OHLCV with linked panes and accessible candle list, daily and completed weekly data, studies, contextual candles and confirmed pivots. Tests cover seeding and context. Full pattern matrix, role reversals, flags, chart preferences and watchlist change history still need work. Next is shared news.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

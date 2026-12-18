@@ -1,3 +1,4 @@
+import { noteSchema } from "@/lib/notes";
 import { assetChange, assetRows } from "@/lib/assets";
 import { change, update } from "@/lib/transactions";
 import { identity } from "@/lib/auth";
@@ -25,6 +26,7 @@ export async function GET() {
   }
 }
 const schema = z.discriminatedUnion("action", [
+  noteSchema,
   assetChange,
   change,
   z.object({ action: z.literal("erase"), confirm: z.literal("DELETE") }),
@@ -49,6 +51,21 @@ export async function POST(req: Request) {
     const owner = s.user.id,
       input = parsed.data;
     await privateData(owner, async (tx, data) => {
+      if (input.action === "note") {
+        await tx
+          .insert(records)
+          .values({
+            owner,
+            kind: input.category,
+            body: input,
+            ref: input.category === "watch" ? input.company : null,
+          })
+          .onConflictDoUpdate({
+            target: [records.owner, records.kind, records.ref],
+            set: { body: input, created: new Date() },
+          });
+        return;
+      }
       if (input.action === "change" || input.action === "asset") {
         const items =
           input.action === "change"
