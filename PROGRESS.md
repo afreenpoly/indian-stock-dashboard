@@ -13,3 +13,9 @@ Clean npm ci and production npm audit passed after the SMTP patch. Checkpoint re
 Better Auth single-use links and optional Google, same-origin mutations, export, session revocation, deletion and RLS. Tests exercise two owners using a restricted role and anonymous rejection. Neon, HTTPS login and email delivery remain unverified. Next is market identity and calendars.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 03 · Add listing search, price validation and split-aware sessions
+
+Dual listing, calendar publication, completed weekly series, corporate action adjustment, raw feed adapter and shared schema. Fixtures only. No API key or licensed exchange calendar. Other feed contracts need provider implementations. Next is the ledger.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

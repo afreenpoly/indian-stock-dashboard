@@ -1,3 +1,4 @@
+import { SearchResults } from "../search";
 import Frame from "../frame";
 import { Access, Settings } from "../access";
 import { identity, auth, google } from "@/lib/auth";
@@ -5,6 +6,7 @@ import { privateData } from "@/lib/storage";
 export const dynamic = "force-dynamic";
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ path?: string[] }>;
   searchParams: Promise<Record<string, string | undefined>>;
@@ -29,16 +31,16 @@ export default async function Page({
         ) : (
           <section>Settings are available after sign-in.</section>
         )
-      ) : demo ? (
-        <section>
-          <h2>Sample holdings</h2>
-          <strong className="total">₹1,00,000.00</strong>
-          <p>Example Industries · ₹50,000</p>
-          <p>Fixed deposit · ₹30,000</p>
-          <p>Gold · ₹20,000</p>
-        </section>
+      ) : tab === "research" ? (
+        <SearchResults
+          demo={demo}
+          q={(await searchParams).q ?? ""}
+          id={path[2]}
+        />
       ) : (
-        <section>No investments yet.</section>
+        <section>
+          {demo ? "Sample holdings · ₹1,00,000.00" : "No investments yet."}
+        </section>
       )}
     </Frame>
   );
