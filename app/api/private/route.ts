@@ -1,0 +1,70 @@
+import { identity } from "@/lib/auth";
+import { privateData } from "@/lib/storage";
+import { sql } from "drizzle-orm";
+import { records } from "@/lib/schema";
+import { z } from "zod";
+const response = (data: unknown, status = 200) =>
+  Response.json(data, {
+    status,
+    headers: { "Cache-Control": "private, no-store" },
+  });
+export async function GET() {
+  try {
+    const s = await identity();
+    if (!s) return response(null, 401);
+    const r = response({
+      email: s.user.email,
+      records: await privateData(s.user.id, async (_, rows) => rows),
+    });
+    r.headers.set("Content-Disposition", 'attachment; filename="kosha.json"');
+    return r;
+  } catch {
+    return response(null, 503);
+  }
+}
+const schema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("erase"), confirm: z.literal("DELETE") }),
+  z.object({
+    action: z.literal("settings"),
+    name: z.string().trim().min(1).max(60),
+  }),
+]);
+export async function POST(req: Request) {
+  if (
+    req.headers.get("origin") !== process.env.APP_URL ||
+    !req.headers.get("content-type")?.startsWith("application/json")
+  )
+    return response(null, 403);
+  try {
+    const s = await identity();
+    if (!s) return response(null, 401);
+    const raw = await req.text();
+    if (raw.length > 500000) return response(null, 413);
+    const parsed = schema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return response(null, 422);
+    const owner = s.user.id,
+      input = parsed.data;
+    await privateData(owner, async (tx) => {
+      if (input.action === "erase") {
+        if (Date.now() - s.session.createdAt.getTime() > 600000) throw Error();
+        await tx.execute(sql`delete from "user" where id=${owner}`);
+        return;
+      }
+      await tx
+        .insert(records)
+        .values({
+          owner,
+          kind: "settings",
+          body: { name: input.name },
+          ref: "preferences",
+        })
+        .onConflictDoUpdate({
+          target: [records.owner, records.kind, records.ref],
+          set: { body: { name: input.name } },
+        });
+    });
+    return response({ ok: true });
+  } catch {
+    return response(null, 400);
+  }
+}

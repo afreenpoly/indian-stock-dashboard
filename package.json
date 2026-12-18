@@ -14,7 +14,8 @@
     "lint": "eslint . --cache --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "check": "prettier --check . && npm run lint && npm run typecheck && npm test && npm run build && npm run e2e"
+    "check": "prettier --check . && npm run lint && npm run typecheck && npm test && npm run build && npm run e2e",
+    "migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
     "better-auth": "1.7.30",
