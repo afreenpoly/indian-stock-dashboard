@@ -52,6 +52,16 @@ export async function POST(req: Request) {
       input = parsed.data;
     await privateData(owner, async (tx, data) => {
       if (input.action === "note") {
+        if (input.category === "watch") {
+          if (input.archived)
+            await tx.execute(
+              sql`delete from interests where owner=${owner} and issuer=${input.company}`,
+            );
+          else
+            await tx.execute(
+              sql`insert into interests(owner,issuer) select ${owner},issuer from instruments where issuer=${input.company} on conflict do nothing`,
+            );
+        }
         await tx
           .insert(records)
           .values({
@@ -72,6 +82,11 @@ export async function POST(req: Request) {
             ? update(data, input)
             : assetRows(data, input);
         if (!items.length) throw Error();
+        for (const item of items)
+          if ("isin" in item.body && item.body.isin)
+            await tx.execute(
+              sql`insert into interests(owner,issuer) select ${owner},issuer from instruments where isin=${item.body.isin} on conflict do nothing`,
+            );
         await tx.insert(records).values(
           items.map(({ id, kind, body, batch, ref }) => ({
             id,

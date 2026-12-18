@@ -1,3 +1,4 @@
+import { Stories } from "../stories";
 import { indiaToday } from "@/lib/format";
 import { Chart } from "../chart";
 import { Notes } from "../notes";
@@ -48,7 +49,9 @@ export default async function Page({
         <Notes data={data} demo={demo} />
       ) : tab === "research" && symbol ? (
         <>
-          <Chart symbol={symbol} />
+          <Chart symbol={symbol}>
+            <Stories symbol={symbol} />
+          </Chart>
           <div id="watch">
             <Notes data={[]} demo company={symbol} />
           </div>

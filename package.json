@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
     "check": "prettier --check . && npm run lint && npm run typecheck && npm test && npm run build && npm run e2e",
-    "migrate": "tsx scripts/migrate.ts"
+    "migrate": "tsx scripts/migrate.ts",
+    "sync": "tsx scripts/sync.ts"
   },
   "dependencies": {
     "better-auth": "1.7.30",

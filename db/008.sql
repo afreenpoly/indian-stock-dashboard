@@ -1,0 +1,10 @@
+create table interests(owner text references "user" on delete cascade, issuer text not null, expires timestamptz, primary key(owner,issuer));
+alter table interests enable row level security;
+create policy interest_owner on interests using(owner=current_setting('app.owner',true));
+create view due_issuers as select distinct i.issuer,i.name,i.aliases from instruments i join interests w using(issuer) where w.expires is null or w.expires>now();
+create table jobs(key text primary key,lease uuid,until_at timestamptz,attempt timestamptz,success timestamptz,latest timestamptz,status text not null);
+create table stories(issuer text, url text, headline text,source text, published timestamptz,kind text, received timestamptz default now(),primary key(issuer,url));
+create table budget(day date primary key,used integer not null);
+create table notifications(owner text references "user" on delete cascade, rule uuid, event text,created timestamptz default now(),primary key(owner,rule,event),foreign key(owner,rule) references records(owner,id) on delete cascade);
+alter table notifications enable row level security;
+create policy notification_owner on notifications using(owner=current_setting('app.owner',true));

@@ -43,3 +43,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Fictional OHLCV with linked panes and accessible candle list, daily and completed weekly data, studies, contextual candles and confirmed pivots. Tests cover seeding and context. Full pattern matrix, role reversals, flags, chart preferences and watchlist change history still need work. Next is shared news.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 08 · Add bounded NewsAPI sync, lease tracking and filing panels
+
+Shared job, canonicalization, quota, dedupe, recovery and synthetic panels. Threshold crossing helper and unique notifications schema only. Delivery, exchange filings adapter, recent-view cache, licensed display and other due work remain pending. No credentials or live sync tests. Next is financial analysis.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
