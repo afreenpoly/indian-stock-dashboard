@@ -31,3 +31,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Extended manual registry with dated values, reversal and replacement. Tests cover maturity, purity, accrued interest, unpriced and collateral. RD instalments are separate deposits. Automated coupon schedules, YTM, contract resets and scheme rules remain outside this checkpoint. Next is analytics.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 06 · Connect overview charts, allocation and returns to the ledger
+
+Snapshot and allocation reconciliation, shock, goals, annual return solvers, risk functions and FIFO disposal download. Historical dated marks have partial coverage. Aligned benchmark feed, persistent goals, constituent overlap and customer risk panels remain pending. Next is charting and watchlists.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

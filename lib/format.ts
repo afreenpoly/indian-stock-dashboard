@@ -10,3 +10,5 @@ export const ist = (date: string) =>
     timeStyle: "short",
     timeZone: "Asia/Kolkata",
   }) + " IST";
+export const indiaToday = () =>
+  new Date(Date.now() + 19800000).toISOString().slice(0, 10);

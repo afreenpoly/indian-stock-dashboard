@@ -1,3 +1,5 @@
+import { indiaToday } from "@/lib/format";
+import { Overview } from "../overview";
 import { Portfolio } from "../portfolio";
 import { sample } from "@/lib/demo";
 import { SearchResults } from "../search";
@@ -51,7 +53,7 @@ export default async function Page({
           filter={(await searchParams).filter ?? ""}
         />
       ) : (
-        <section>{demo ? "Sample holdings" : "Your portfolio"}</section>
+        <Overview today={indiaToday()} rows={data} demo={demo} />
       )}
     </Frame>
   );
