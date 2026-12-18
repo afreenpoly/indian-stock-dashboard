@@ -25,3 +25,9 @@ Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and 
 Append-only entries, lot history, cash and manual marks with CSV mapping, preview, reference deduplication and undo. Tests cover FIFO, splits and paired transfers. Fund switches use a sale and purchase. Same-day edits require attention to event order. Next is the extended registry.
 
 Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.
+
+## 05 · Value deposits, metals, debt, statements and other assets
+
+Extended manual registry with dated values, reversal and replacement. Tests cover maturity, purity, accrued interest, unpriced and collateral. RD instalments are separate deposits. Automated coupon schedules, YTM, contract resets and scheme rules remain outside this checkpoint. Next is analytics.
+
+Checkpoint gate: formatting, ESLint, strict types, Vitest, production build and Playwright. Database tests use isolated PGlite from 02. See Git history for revision.

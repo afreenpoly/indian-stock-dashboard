@@ -1,4 +1,6 @@
 "use client";
+import { OtherAssets } from "./assets";
+import { assets } from "@/lib/assets";
 import { useState } from "react";
 import {
   trade,
@@ -252,6 +254,12 @@ export function Portfolio({
         </details>
         <p role="status">{msg}</p>
       </section>
+      <OtherAssets
+        rows={rows}
+        account={account}
+        demo={demo}
+        setRows={setRows}
+      />
       <section>
         <h2>Holdings</h2>
         <div className="row">
@@ -261,6 +269,7 @@ export function Portfolio({
               ...new Set([
                 ...entries.map((x) => x.account),
                 ...book.cash.keys(),
+                ...assets(rows).map((x) => x.account),
               ]),
             ].map((x) => (
               <option key={x}>{x}</option>
